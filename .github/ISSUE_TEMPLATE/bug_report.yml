@@ -1,0 +1,32 @@
+name: Bug Report
+description: Report an inaccurate Blood syntax rule, broken reference link, false positive/negative in validate_blood.py, or script bug.
+labels: ["bug"]
+body:
+  - type: input
+    id: blood_version
+    attributes:
+      label: Blood Version
+      description: Output of `blood --version` (or pinned tag in `VERSION.txt`).
+      placeholder: "v0.0.28"
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Affected Skill or Script
+      placeholder: "e.g., blood-services-data or validate_blood.py"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      description: Paste the minimal `.blood` snippet, manifest, or command that triggered the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true

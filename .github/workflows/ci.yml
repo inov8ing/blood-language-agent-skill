@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Skills & Tests (${{ matrix.os }}, py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install PyYAML (optional strict YAML frontmatter check)
+        run: python -m pip install --disable-pip-version-check pyyaml
+
+      - name: Compile-check all Python scripts
+        run: python -m compileall -q skills tools evals tests
+
+      - name: Validate all 9 modular skills
+        run: python tools/validate_skills.py
+
+      - name: Run unit & regression tests
+        run: python -m unittest discover -s tests -v

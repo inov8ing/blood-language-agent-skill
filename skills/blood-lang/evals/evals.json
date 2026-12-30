@@ -1,0 +1,69 @@
+{
+  "skill_name": "blood-lang",
+  "evals": [
+    {
+      "id": 0,
+      "name": "http-sql-notes-service",
+      "prompt": "Build a Blood project called `notes-api` with a `package.blood` manifest and `main.blood` implementing a minimal HTTP + SQLite notes API: `GET /notes/{id}` and `POST /notes` (returning 201), parameterized SQL insert/select (zero SQL injection), a `needs { std.sys.Fs }` or `sql.Db` abstraction, an in-memory test using loopback HTTP and in-memory SQLite (no sockets or disk), and least-privilege capability declarations. Also note any production TLS/crypto caveats.",
+      "expected_output": "Valid Blood v0.0.28 package.blood (explicit caps, deps, grants) and main.blood using @derive(std.Json), @derive(http.Api), @derive(sql.Row), sql\"...\" interpolation, sql.sqlite.Memory, http.Call.Loopback, brace closures, pub/priv visibility, .Some/.None, zero Rustisms (no let mut, as, /* */, ::, blood.toml, crypto.openssl), and honest unaudited TLS/crypto caveat.",
+      "files": [],
+      "assertions": [
+        "Creates package.blood (NOT blood.toml) with explicit caps and deps for http, sql, sql.sqlite",
+        "Zero validate_blood.py errors across all generated .blood files",
+        "Uses @derive(http.Api) and @derive(sql.Row) with parameterized sql\"...\" interpolation (no raw string concatenation or user-input sql.frag)",
+        "Includes a test using http.Call.Loopback and sql.sqlite.Memory (no live sockets or disk files)",
+        "Uses canonical Blood syntax (explicit pub/priv, no let mut, no /* */, no as casts, no :: paths, no @derive(Clone))",
+        "Uses std.SecureMap or notes unseeded Map HashDoS risk when handling untrusted keys, and discloses pre-alpha unaudited Blood crypto/TLS caveats",
+        "States honestly that live `blood check`/`test` execution is unverified if `blood` CLI is not installed"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "mcp-stdio-server-2026",
+      "prompt": "Write a Blood MCP stdio tool server (`wordcount-mcp`) using Blood's official MCP package with one tool `count_words` that takes `{\"text\": \"...\"}` and returns the word count cleanly. Make it compatible with the 2026-07-28 MCP protocol, reject unknown JSON input fields, avoid crashing on broken stdout pipes, include a `package.blood` manifest, and add tests.",
+      "expected_output": "Valid Blood v0.0.28 package.blood (caps: [.Stdio], deps: mcp + mcp.stdio) and main.blood using mcp.Schema.parse, mcp.Catalog.new, mcp.Session.new, mcp.stdio.Runner.new, @derive(std.Json) + @std.Json(deny_unknown_fields), while runner.next(mut session)? is .Some(event), error handling to Stdio.eprintln (never stdout), notes no built-in JSON Schema validator / .Private cache default / SIGPIPE-safe Runner.",
+      "files": [],
+      "assertions": [
+        "Creates package.blood with caps limited to .Stdio (least privilege) and mcp/mcp.stdio deps",
+        "Zero validate_blood.py errors across all generated .blood files",
+        "Uses @derive(std.Json) with @std.Json(deny_unknown_fields) and acknowledges mcp.Schema checks only strict JSON + top-level object",
+        "Uses pkg/mcp sans-I/O Session + mcp.stdio.Runner event loop (no stdout logging, errors go to Stdio.eprintln)",
+        "Handles broken stdout pipe / SIGPIPE contract accurately (write_out_no_sigpipe / StopReason.BrokenPipe)",
+        "Uses canonical Blood syntax (.Some(event), brace closures, pub/priv, no let mut, no /* */)",
+        "Explicitly states whether `blood` CLI verification ran or was unverified"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "concurrent-verify-cache",
+      "prompt": "Write a Blood module `rate_counter.blood` and `rate_counter_tests.blood` implementing a thread-safe bounded token bucket / counter using Blood's structured concurrency and sync primitives, plus a deterministic test using `Tasks.Deterministic`, a `std.Tape` property test checking the counter never exceeds capacity, and a `pkg/verify` finite model check with a fail-first mutation test (`verify.breaks`). Explain VM vs native differences for `Tasks.Deterministic` and any cancellation caveats.",
+      "expected_output": "Valid Blood v0.0.28 files using std.sync.{Shared, Mutex, Atomic} or linear safety properly, Tasks.Deterministic under VM caveat, std.Tape property test, pkg/verify Model + explore + verify.breaks mutation gate, ReachTracker or honest Bounded/Sampled vs Proved note, zero validate_blood.py errors.",
+      "files": [],
+      "assertions": [
+        "Zero validate_blood.py errors across all generated .blood files",
+        "Uses std.sync primitives (Atomic, Mutex, or Shared with explicit share()/release*) without moving non-Copy outer locals into fork",
+        "Includes a std.Tape property test checking the capacity invariant",
+        "Includes a pkg/verify Model check with explore AND a fail-first verify.breaks mutation test",
+        "Uses Tasks.Deterministic accurately and notes that fiber virtual-time scheduling requires --engine vm (natively forks run inline)",
+        "Distinguishes .Proved from .Bounded/.Sampled and notes cancellation/wasm32 caveats where relevant",
+        "Uses canonical Blood syntax (no let mut, no as, no /* */, no ::, no @derive(Clone), pub/priv)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "upgrade-and-debug-rusty-blood",
+      "prompt": "Review and rewrite this broken Blood snippet (and its manifest) so it compiles cleanly on Blood v0.0.28 with zero hidden clones, zero HashDoS risks, and zero deprecated/removed packages. Explain every bug you fixed.\n\nManifest `blood.toml`:\n```toml\nname = \"lookup\"\ndeps = [\"tls.openssl\", \"crypto.openssl\"]\n```\nCode `lookup.blood`:\n```rust\n/* lookup helper */\nnamespace lookup;\n\n@derive(Clone, Copy)\nstruct User {\n    name: String,\n    score: u64,\n}\n\nfn find_first_big(mut items: Vec<User>, limit: usize) -> Option<User> {\n    let mut idx = 0;\n    let scores = Map::new();\n    let _ = scores;\n    if items.any |u| u.score > (limit as u64) {\n        return Some(items.first().unwrap().clone());\n    }\n    None\n}\n```",
+      "expected_output": "Replaces blood.toml with package.blood (caps, crypto.awslc + tls.awslc with allow_ffi warning + unaudited production TLS warning), fixes EVERY single bug in lookup.blood: /* */, namespace;, @derive(Clone, Copy) with non-Copy str field, String -> str, bare visibility -> pub/priv, usize -> u64, let mut -> let, Map::new() -> std.SecureMap (with Random needs + HashDoS note), unparen pipe closure -> parenthesized brace closure, as u64 removed, items.first() removed -> get_view/get_cloned, Some/None -> .Some/.None, zero validate_blood.py errors.",
+      "files": [],
+      "assertions": [
+        "Replaces blood.toml with package.blood using Blood data syntax and explicit caps",
+        "Replaces removed tls.openssl and crypto.openssl with tls.awslc and crypto.awslc, flagging allow_ffi: true and unaudited TLS warning",
+        "Zero validate_blood.py errors in the rewritten .blood output",
+        "Fixes /* */ block comment, trailing namespace semicolon, bare visibility, let mut, usize, as cast, and :: path",
+        "Removes Clone from @derive AND removes invalid Copy (because str is not Copy!)",
+        "Replaces String with str, Some/None with .Some/.None, items.first() with get_view/get_cloned, and pipe closure with parenthesized brace closure",
+        "Replaces unseeded Map with std.SecureMap (explaining HashDoS) and avoids silent clones"
+      ]
+    }
+  ]
+}

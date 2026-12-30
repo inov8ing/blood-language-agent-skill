@@ -1,0 +1,18 @@
+name: Blood Version Drift
+description: Flag a new anomalyco/blood release or breaking change not yet reflected in VERSION.txt.
+labels: ["version-drift"]
+body:
+  - type: input
+    id: new_version
+    attributes:
+      label: New Upstream Blood Release
+      placeholder: "e.g., v0.0.29"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Release / Migration Notes
+      description: Paste output of `python skills/blood-lang/scripts/sync_upstream.py` or link to the upstream migration file.
+    validations:
+      required: true

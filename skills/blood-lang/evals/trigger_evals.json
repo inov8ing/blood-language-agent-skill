@@ -1,0 +1,22 @@
+[
+  {"query": "can you help me scaffold a new blood-lang REST service with package.blood, HTTP/1.1 routes using @derive(http.Api), and loopback tests backed by bsqlite?", "should_trigger": true},
+  {"query": "getting `use_after_move` and `view_escapes` in my src/parser.blood file when returning a slice of a line buffer, how do I fix it without cloning everything?", "should_trigger": true},
+  {"query": "upgrade our workspace.blood project from Blood 0.0.25 to 0.0.28 — tls.openssl suddenly disappeared and blood rewrite complains on Windows", "should_trigger": true},
+  {"query": "write a pure sans-I/O MCP server over stdio in Blood that supports the 2026-07-28 spec and won't crash when the client closes stdout", "should_trigger": true},
+  {"query": "help me add a pkg/verify Model check with ReachTracker and a verify.breaks mutation test to verify our lock-free work queue in Blood", "should_trigger": true},
+  {"query": "compile our Blood image decoder to wasm32-unknown-unknown cdylib and show me how JS should call blood_alloc and handle traps", "should_trigger": true},
+  {"query": "my `blood --json lint` output flagged unwired_export and SilentCatch across 4 files in apps/logscan — what's the idiomatic fix?", "should_trigger": true},
+  {"query": "build a small native desktop checklist GUI and a matching terminal dashboard sharing tokens in Blood using pkg/ui and pkg/tui", "should_trigger": true},
+  {"query": "we need to call a C library from Blood with @ptr slices and export a signal-safe @c_fn callback — how should ffi: in package.blood look?", "should_trigger": true},
+  {"query": "audit this .blood repo for HashDoS, hidden Vec.get clones, unsafe pointers, and overbroad capabilities before we ship it", "should_trigger": true},
+  {"query": "I'm building a Rust Actix web service with Cargo.toml and tokio, getting lifetime E0597 errors when borrowing a HashMap entry across an await", "should_trigger": false},
+  {"query": "write a Koka program using algebraic effect handlers `ctl` and `fun` to implement backtracking search for N-queens", "should_trigger": false},
+  {"query": "design a blood pressure tracking mobile app UI in Flutter with Riverpod, SQLite drift, and Material 3 charts", "should_trigger": false},
+  {"query": "set up a Model Context Protocol server in TypeScript using @modelcontextprotocol/sdk over stdio with zod schema validation", "should_trigger": false},
+  {"query": "help me understand jkindrix/blood research compiler's generational pointer tagging and multiple dispatch design paper", "should_trigger": false},
+  {"query": "debug why my Python pytest suite returns exit code 2 when running with -k 'payment' inside GitHub Actions", "should_trigger": false},
+  {"query": "create a Go gRPC microservice with protobuf codegen, Zap logging, and graceful SIGTERM shutdown in Kubernetes", "should_trigger": false},
+  {"query": "why is my Zig build.zig failing to cross-compile a static library to x86_64-linux-musl with zig cc?", "should_trigger": false},
+  {"query": "fix my SQLite migration in Prisma where a foreign key constraint fails during a schema push on PostgreSQL", "should_trigger": false},
+  {"query": "optimize a Rust WASM module with wasm-pack and SIMD128 to reduce the gzipped bundle size below 80KB", "should_trigger": false}
+]
