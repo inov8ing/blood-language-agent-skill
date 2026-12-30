@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 352" width="920" height="352" role="img" aria-labelledby="title desc">
+  <title id="title">Blood Language Agent Skills Architecture</title>
+  <desc id="desc">One lean blood-lang hub router connected to 8 domain sub-skills and 3 zero-dependency Python verification scripts.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .hub { fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.75; }
+      .hub-title { fill: #7f1d1d; font: 700 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .hub-sub { fill: #991b1b; font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .card { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.25; }
+      .card-title { fill: #1f2328; font: 600 11.8px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .card-sub { fill: #57606a; font: 400 10.8px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .line { fill: none; stroke: #8c959f; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+      .bar { fill: #f0f6fc; stroke: #b6d4fe; stroke-width: 1.25; }
+      .bar-text { fill: #0969da; font: 600 11.2px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .bar-muted { fill: #57606a; font: 400 11.2px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="920" height="352" rx="12"/>
+
+  <!-- Connectors: Hub -> Row 1 -->
+  <path class="line" d="M460 80 V102 M127 102 H793 M127 102 V116 M349 102 V116 M571 102 V116 M793 102 V116"/>
+  <!-- Connectors: Center spine -> Row 2 -->
+  <path class="line" d="M460 102 V198 M127 198 H793 M127 198 V212 M349 198 V212 M571 198 V212 M793 198 V212"/>
+
+  <!-- Hub Router -->
+  <rect class="hub" x="280" y="18" width="360" height="62" rx="10"/>
+  <text class="hub-title" x="460" y="45" text-anchor="middle">blood-lang</text>
+  <text class="hub-sub" x="460" y="65" text-anchor="middle">Hub Router · Core Zero-Bug Rules · v0.0.28 Pin</text>
+
+  <!-- Row 1: 4 sub-skills -->
+  <rect class="card" x="24" y="116" width="206" height="64" rx="8"/>
+  <text class="card-title" x="127" y="142" text-anchor="middle">blood-core-ownership</text>
+  <text class="card-sub" x="127" y="162" text-anchor="middle">Zero-RC · linear · @derive · SoA</text>
+
+  <rect class="card" x="246" y="116" width="206" height="64" rx="8"/>
+  <text class="card-title" x="349" y="142" text-anchor="middle">blood-effects-testing</text>
+  <text class="card-sub" x="349" y="162" text-anchor="middle">needs/provide · Tape · pkg/verify</text>
+
+  <rect class="card" x="468" y="116" width="206" height="64" rx="8"/>
+  <text class="card-title" x="571" y="142" text-anchor="middle">blood-concurrency-perf</text>
+  <text class="card-sub" x="571" y="162" text-anchor="middle">tasks · Shared · SIMD · @budget</text>
+
+  <rect class="card" x="690" y="116" width="206" height="64" rx="8"/>
+  <text class="card-title" x="793" y="142" text-anchor="middle">blood-services-data</text>
+  <text class="card-sub" x="793" y="162" text-anchor="middle">HTTP · gRPC · SQL · Data · OTEL</text>
+
+  <!-- Row 2: 4 sub-skills -->
+  <rect class="card" x="24" y="212" width="206" height="64" rx="8"/>
+  <text class="card-title" x="127" y="238" text-anchor="middle">blood-ui-terminal-media</text>
+  <text class="card-sub" x="127" y="258" text-anchor="middle">ui · ui.web · tui · gpu · audio</text>
+
+  <rect class="card" x="246" y="212" width="206" height="64" rx="8"/>
+  <text class="card-title" x="349" y="238" text-anchor="middle">blood-agents-mcp</text>
+  <text class="card-sub" x="349" y="258" text-anchor="middle">MCP 2026-07-28 · stdio · grammar</text>
+
+  <rect class="card" x="468" y="212" width="206" height="64" rx="8"/>
+  <text class="card-title" x="571" y="238" text-anchor="middle">blood-ffi-wasm-targets</text>
+  <text class="card-sub" x="571" y="258" text-anchor="middle">C ABI · @export · WASM32 · Targets</text>
+
+  <rect class="card" x="690" y="212" width="206" height="64" rx="8"/>
+  <text class="card-title" x="793" y="238" text-anchor="middle">blood-packages-ecosystem</text>
+  <text class="card-sub" x="793" y="258" text-anchor="middle">93 pkgs · caps · Security · rewrite</text>
+
+  <!-- Verification bar -->
+  <rect class="bar" x="24" y="298" width="872" height="36" rx="8"/>
+  <text x="460" y="320" text-anchor="middle">
+    <tspan class="bar-muted">Verification scripts:  </tspan>
+    <tspan class="bar-text">validate_blood.py</tspan>
+    <tspan class="bar-muted">  →  </tspan>
+    <tspan class="bar-text">blood_gate.py</tspan>
+    <tspan class="bar-muted">  →  </tspan>
+    <tspan class="bar-text">sync_upstream.py</tspan>
+    <tspan class="bar-muted">   (Python 3.9+ stdlib · zero deps)</tspan>
+  </text>
+</svg>

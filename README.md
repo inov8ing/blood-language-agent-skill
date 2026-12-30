@@ -23,30 +23,23 @@ This repository splits Blood `v0.0.28` knowledge into **1 lean hub router + 8 fo
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    Hub["blood-lang (Hub Router + Scripts)"]
-    Hub --> Core["blood-core-ownership"]
-    Hub --> Effects["blood-effects-testing"]
-    Hub --> Conc["blood-concurrency-perf"]
-    Hub --> Svc["blood-services-data"]
-    Hub --> UI["blood-ui-terminal-media"]
-    Hub --> MCP["blood-agents-mcp"]
-    Hub --> FFI["blood-ffi-wasm-targets"]
-    Hub --> Pkg["blood-packages-ecosystem"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-light.svg">
+  <img alt="Blood Language Agent Skills Architecture: blood-lang hub router connected to 8 domain sub-skills and 3 zero-dependency verification scripts" src="docs/assets/architecture-light.svg" width="100%">
+</picture>
 
 | Skill | Responsibility |
 |---|---|
-| [`skills/blood-lang/`](skills/blood-lang/SKILL.md) | Hub router, core zero-bug rules, v0.0.28 quick reference, diagnostics/traps, and verification scripts |
-| [`skills/blood-core-ownership/`](skills/blood-core-ownership/SKILL.md) | Syntax, `pub`/`priv`, zero-RC ownership, `mut`/`move`/`view`, `linear`, `?Discard`, `@derive`, `std.SoA`, brace closures, `Bytes`/`str`, checked arithmetic |
-| [`skills/blood-effects-testing/`](skills/blood-effects-testing/SKILL.md) | `needs`/`provide`, `service`/`layer`, `fails`/`?`/`catch`, `defer`/`errdefer`, contracts, `MemFs`/`Clock.Test`, `std.Tape`, `pkg/verify` |
-| [`skills/blood-concurrency-perf/`](skills/blood-concurrency-perf/SKILL.md) | `std.tasks` (`scope`/`fork`/`all`/`race`/`race_ok`), `PoolTasks`/`Deterministic`, `Shared`/`Mutex`/`Atomic`/`Channel`, `std.simd`, `@budget`, profiling/bench |
-| [`skills/blood-services-data/`](skills/blood-services-data/SKILL.md) | `http` (1.1/2/3, `@derive(http.Api)`), `grpc`/`bproto`, `quic`, `tls.awslc`, `sql` (`sqlite`/`pg`), `redis`/`kv`, 17+ data formats, `log`/`metrics`/`otel` |
-| [`skills/blood-ui-terminal-media/`](skills/blood-ui-terminal-media/SKILL.md) | `ui` (desktop/iOS/Android/`ui.web`), `tui`/`terminal`/`vt`/`pty`, `gpu`/`shader`/`materials`/`motion`/`audio`/`image`/`svg`/`ffv1`/`flac` |
-| [`skills/blood-agents-mcp/`](skills/blood-agents-mcp/SKILL.md) | Sans-I/O `pkg/mcp` (`2026-07-28` + `2025-*`), `mcp.stdio`/`http`/`client`/`events`/`oauth`/`tasks`/`skills`/`testing`, `jsonrpc`, `grammar` |
-| [`skills/blood-ffi-wasm-targets/`](skills/blood-ffi-wasm-targets/SKILL.md) | `extern service`, `@export`/`@c_fn`, `ffi`, `std.Unsafe`, `abi.{C,Metal,Wgsl,Hlsl}`, `bind.Pack`, `objc`/`jni`, WASM32/WASI, full target matrix |
-| [`skills/blood-packages-ecosystem/`](skills/blood-packages-ecosystem/SKILL.md) | `package.blood`/`workspace.blood`, `caps`/`grants`/`allow_ffi`, full 93-package & 24-app catalog, security policy, Windows/WSL, `blood rewrite` |
+| [`blood-lang`](skills/blood-lang/SKILL.md) | Hub router, core zero-bug rules, v0.0.28 quick reference, diagnostics/traps, and verification scripts |
+| [`blood-core-ownership`](skills/blood-core-ownership/SKILL.md) | Syntax, `pub`/`priv`, zero-RC ownership, `mut`/`move`/`view`, `linear`, `?Discard`, `@derive`, `std.SoA`, brace closures, `Bytes`/`str`, checked arithmetic |
+| [`blood-effects-testing`](skills/blood-effects-testing/SKILL.md) | `needs`/`provide`, `service`/`layer`, `fails`/`?`/`catch`, `defer`/`errdefer`, contracts, `MemFs`/`Clock.Test`, `std.Tape`, `pkg/verify` |
+| [`blood-concurrency-perf`](skills/blood-concurrency-perf/SKILL.md) | `std.tasks` (`scope`/`fork`/`all`/`race`/`race_ok`), `PoolTasks`/`Deterministic`, `Shared`/`Mutex`/`Atomic`/`Channel`, `std.simd`, `@budget`, profiling/bench |
+| [`blood-services-data`](skills/blood-services-data/SKILL.md) | `http` (1.1/2/3, `@derive(http.Api)`), `grpc`/`bproto`, `quic`, `tls.awslc`, `sql` (`sqlite`/`pg`), `redis`/`kv`, 17+ data formats, `log`/`metrics`/`otel` |
+| [`blood-ui-terminal-media`](skills/blood-ui-terminal-media/SKILL.md) | `ui` (desktop/iOS/Android/`ui.web`), `tui`/`terminal`/`vt`/`pty`, `gpu`/`shader`/`materials`/`motion`/`audio`/`image`/`svg`/`ffv1`/`flac` |
+| [`blood-agents-mcp`](skills/blood-agents-mcp/SKILL.md) | Sans-I/O `pkg/mcp` (`2026-07-28` + `2025-*`), `mcp.stdio`/`http`/`client`/`events`/`oauth`/`tasks`/`skills`/`testing`, `jsonrpc`, `grammar` |
+| [`blood-ffi-wasm-targets`](skills/blood-ffi-wasm-targets/SKILL.md) | `extern service`, `@export`/`@c_fn`, `ffi`, `std.Unsafe`, `abi.{C,Metal,Wgsl,Hlsl}`, `bind.Pack`, `objc`/`jni`, WASM32/WASI, full target matrix |
+| [`blood-packages-ecosystem`](skills/blood-packages-ecosystem/SKILL.md) | `package.blood`/`workspace.blood`, `caps`/`grants`/`allow_ffi`, full 93-package & 24-app catalog, security policy, Windows/WSL, `blood rewrite` |
 
 ## Quick Install
 
