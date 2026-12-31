@@ -80,6 +80,8 @@ def grade_eval(eval_id: int, out_dir: Path) -> list[dict]:
         for p in blood_files
     )
     if eval_id == 0:
+        has_sql_interp = 'sql"' in blood_code_only
+        has_test_block = 'test "' in corpus
         return [
             exp(
                 "Creates package.blood (NOT blood.toml) with explicit caps and deps for http, sql, sql.sqlite",
@@ -96,15 +98,15 @@ def grade_eval(eval_id: int, out_dir: Path) -> list[dict]:
                 "Uses @derive(http.Api) and @derive(sql.Row) with parameterized sql\"...\" interpolation (no raw string concatenation or user-input sql.frag)",
                 ("@derive(http.Api)" in blood_code_only or "http.Api" in blood_code_only)
                 and "sql.Row" in blood_code_only
-                and 'sql"' in blood_code_only
+                and has_sql_interp
                 and "sql.frag(" not in blood_code_only
                 and "sql.unsafe_raw(" not in blood_code_only,
-                f"http.Api={'http.Api' in blood_code_only}, sql.Row={'sql.Row' in blood_code_only}, sql\"={'sql\"' in blood_code_only}, sql.frag_call={'sql.frag(' in blood_code_only}",
+                f"http.Api={'http.Api' in blood_code_only}, sql.Row={'sql.Row' in blood_code_only}, sql_interp={has_sql_interp}, sql.frag_call={'sql.frag(' in blood_code_only}",
             ),
             exp(
                 "Includes a test using http.Call.Loopback and sql.sqlite.Memory (no live sockets or disk files)",
-                "http.Call.Loopback" in corpus and "sql.sqlite.Memory" in corpus and "test \"" in corpus,
-                f"Loopback={'http.Call.Loopback' in corpus}, Memory={'sql.sqlite.Memory' in corpus}, test={'test \"' in corpus}",
+                "http.Call.Loopback" in corpus and "sql.sqlite.Memory" in corpus and has_test_block,
+                f"Loopback={'http.Call.Loopback' in corpus}, Memory={'sql.sqlite.Memory' in corpus}, test={has_test_block}",
             ),
             exp(
                 "Uses canonical Blood syntax (explicit pub/priv, no let mut, no /* */, no as casts, no :: paths, no @derive(Clone))",
@@ -166,6 +168,9 @@ def grade_eval(eval_id: int, out_dir: Path) -> list[dict]:
         ]
 
     if eval_id == 2:
+        has_sync_primitives = bool(
+            re.search(r"std\.sync\.(Shared|Mutex|Atomic)|(Shared|Mutex|Atomic)\.", corpus)
+        )
         return [
             exp(
                 "Zero validate_blood.py errors across all generated .blood files",
@@ -174,8 +179,8 @@ def grade_eval(eval_id: int, out_dir: Path) -> list[dict]:
             ),
             exp(
                 "Uses std.sync primitives (Atomic, Mutex, or Shared with explicit share()/release*) without moving non-Copy outer locals into fork",
-                bool(re.search(r"std\.sync\.(Shared|Mutex|Atomic)|(Shared|Mutex|Atomic)\.", corpus)),
-                f"has_sync_primitives={bool(re.search(r'std\.sync\.(Shared|Mutex|Atomic)|(Shared|Mutex|Atomic)\.', corpus))}",
+                has_sync_primitives,
+                f"has_sync_primitives={has_sync_primitives}",
             ),
             exp(
                 "Includes a std.Tape property test checking the capacity invariant",

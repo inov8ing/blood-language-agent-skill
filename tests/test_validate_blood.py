@@ -125,6 +125,52 @@ fn f(x: u64) needs { std.sys.Fs } -> u64 {
             if proc.returncode == 3:
                 self.assertIn("UNVERIFIED", proc.stderr)
 
+    def test_no_pep701_backslashes_in_fstring_expressions(self) -> None:
+        """Guard Python 3.9-3.11 compatibility: no backslashes inside f-string {...}."""
+        offenders: list[str] = []
+        for py in sorted(ROOT.rglob("*.py")):
+            if "__pycache__" in py.parts or "blood-lang-workspace" in py.parts:
+                continue
+            src = py.read_text(encoding="utf-8")
+            # Walk AST-free tokenizer-safe scan for f-string literal expressions containing '\'
+            # Works across Python 3.9-3.13 without relying on host PEP 701 lexer behavior.
+            for lineno, line in enumerate(src.splitlines(), start=1):
+                if 'f"' in line or "f'" in line:
+                    start = 0
+                    while start < len(line):
+                        idx = line.find('f"', start)
+                        q = '"'
+                        alt = line.find("f'", start)
+                        if alt != -1 and (idx == -1 or alt < idx):
+                            idx, q = alt, "'"
+                        if idx == -1:
+                            break
+                        if idx > 0 and (line[idx - 1].isalnum() or line[idx - 1] == "_"):
+                            start = idx + 2
+                            continue
+                        depth = 0
+                        i = idx + 2
+                        while i < len(line):
+                            ch = line[i]
+                            if ch == "\\" and depth == 0:
+                                i += 2
+                                continue
+                            if ch == q and depth == 0:
+                                break
+                            if ch == "{":
+                                if i + 1 < len(line) and line[i + 1] == "{":
+                                    i += 2
+                                    continue
+                                depth += 1
+                            elif ch == "}" and depth > 0:
+                                depth -= 1
+                            elif ch == "\\" and depth > 0:
+                                offenders.append(f"{py.relative_to(ROOT)}:{lineno}: backslash in f-string expr")
+                                break
+                            i += 1
+                        start = i + 1
+        self.assertEqual(offenders, [], f"Python 3.11 incompatible f-strings: {offenders}")
+
     def test_eval_json_files_are_valid(self) -> None:
         evals_path = ROOT / "skills" / "blood-lang" / "evals" / "evals.json"
         triggers_path = ROOT / "skills" / "blood-lang" / "evals" / "trigger_evals.json"
